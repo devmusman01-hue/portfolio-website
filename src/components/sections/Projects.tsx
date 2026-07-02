@@ -1,0 +1,182 @@
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ExternalLink, Github } from 'lucide-react';
+import { useProjects } from '../../hooks/usePortfolioData';
+import type { Project } from '../../lib/supabase';
+
+function Projects() {
+  const { projects, loading } = useProjects();
+  const [filter, setFilter] = useState<'all' | 'landing_page' | 'portal'>('all');
+  const [visibleCount, setVisibleCount] = useState(6);
+
+  const filteredProjects = projects.filter(
+    (project) => filter === 'all' || project.category === filter
+  );
+
+  const displayedProjects = filteredProjects.slice(0, visibleCount);
+  const hasMore = filteredProjects.length > visibleCount;
+
+  if (loading) {
+    return (
+      <section id="projects" className="py-20 bg-neutral-50">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">Loading projects...</div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="projects" className="py-20 bg-neutral-50">
+      <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-12"
+        >
+          <h2 className="section-title">Featured Projects</h2>
+          <p className="section-subtitle mx-auto">
+            A collection of my work showcasing web development and application building expertise.
+          </p>
+        </motion.div>
+
+        <div className="flex justify-center gap-2 mb-10">
+          {[
+            { key: 'all', label: 'All Projects' },
+            { key: 'landing_page', label: 'Landing Pages' },
+            { key: 'portal', label: 'Portals/Web Apps' },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              onClick={() => {
+                setFilter(tab.key as typeof filter);
+                setVisibleCount(6);
+              }}
+              className={`px-5 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+                filter === tab.key
+                  ? 'bg-primary-600 text-white shadow-sm'
+                  : 'bg-white text-neutral-600 hover:bg-neutral-100 border border-neutral-200'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {filteredProjects.length === 0 ? (
+          <div className="text-center py-16 text-neutral-500">
+            <p>No projects found in this category.</p>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {displayedProjects.map((project, index) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="text-center mt-10">
+                <button
+                  onClick={() => setVisibleCount((prev) => prev + 6)}
+                  className="btn-secondary"
+                >
+                  Load More Projects
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      className="card group"
+    >
+      <div className="aspect-video bg-neutral-100 relative overflow-hidden">
+        {project.thumbnail_url ? (
+          <img
+            src={project.thumbnail_url}
+            alt={project.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-neutral-400">
+            <span className="text-4xl font-bold">
+              {project.title.charAt(0)}
+            </span>
+          </div>
+        )}
+        <div className="absolute top-3 left-3">
+          <span
+            className={`px-3 py-1 text-xs font-medium rounded-full ${
+              project.category === 'landing_page'
+                ? 'bg-blue-100 text-blue-700'
+                : 'bg-green-100 text-green-700'
+            }`}
+          >
+            {project.category === 'landing_page' ? 'Landing Page' : 'Portal/Web App'}
+          </span>
+        </div>
+      </div>
+
+      <div className="p-5">
+        <h3 className="text-lg font-semibold text-neutral-900 mb-2">
+          {project.title}
+        </h3>
+        <p className="text-sm text-neutral-600 mb-4 line-clamp-2">
+          {project.description}
+        </p>
+
+        {project.tech_stack.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-4">
+            {project.tech_stack.slice(0, 4).map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-1 text-xs font-medium bg-neutral-100 text-neutral-600 rounded"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
+
+        <div className="flex gap-2">
+          {project.live_url && (
+            <a
+              href={project.live_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 btn-primary text-sm !py-2"
+            >
+              <ExternalLink size={16} className="mr-1.5" />
+              Live Link
+            </a>
+          )}
+          {project.github_url && (
+            <a
+              href={project.github_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-outline text-sm !py-2 !px-4"
+            >
+              <Github size={16} />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export default Projects;
