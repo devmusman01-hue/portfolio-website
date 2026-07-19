@@ -9,7 +9,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-export type Profile = {
+export interface Profile {
   id: string;
   full_name: string;
   role_title: string;
@@ -22,8 +22,8 @@ export type Profile = {
   linkedin_url: string | null;
   github_url: string | null;
   instagram_url: string | null;
-  updated_at: string;
-};
+  facebook_url: string | null;
+}
 
 export type ExpertiseCard = {
   id: string;

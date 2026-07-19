@@ -22,6 +22,7 @@ function AdminProfile() {
     linkedin_url: '',
     github_url: '',
     instagram_url: '',
+    facebook_url: '',
   });
 
   useEffect(() => {
@@ -38,6 +39,7 @@ function AdminProfile() {
         linkedin_url: profile.linkedin_url || '',
         github_url: profile.github_url || '',
         instagram_url: profile.instagram_url || '',
+        facebook_url: profile.facebook_url || '',
       });
     }
   }, [profile]);
@@ -86,6 +88,7 @@ function AdminProfile() {
       linkedin_url: formData.linkedin_url || null,
       github_url: formData.github_url || null,
       instagram_url: formData.instagram_url || null,
+      facebook_url: formData.facebook_url || null,
     };
 
     try {
@@ -243,7 +246,7 @@ function AdminProfile() {
 
           <h2 className="text-lg font-semibold text-neutral-900 pt-4 border-t border-neutral-100">Social Links</h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="label">LinkedIn URL</label>
               <input
@@ -272,6 +275,16 @@ function AdminProfile() {
                 onChange={(e) => setFormData({ ...formData, instagram_url: e.target.value })}
                 className="input-field"
                 placeholder="https://instagram.com/..."
+              />
+            </div>
+            <div>
+              <label className="label">Facebook URL</label>
+              <input
+                type="url"
+                value={formData.facebook_url}
+                onChange={(e) => setFormData({ ...formData, facebook_url: e.target.value })}
+                className="input-field"
+                placeholder="https://facebook.com/..."
               />
             </div>
           </div>

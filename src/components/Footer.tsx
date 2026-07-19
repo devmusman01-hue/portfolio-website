@@ -1,4 +1,4 @@
-import { Github, Linkedin, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
 import { useProfile } from '../hooks/usePortfolioData';
 
 function Footer() {
@@ -81,6 +81,16 @@ function Footer() {
                   className="text-neutral-400 hover:text-primary-400 transition-colors"
                 >
                   <Instagram size={20} />
+                </a>
+              )}
+              {profile?.facebook_url && (
+                <a
+                  href={profile.facebook_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-neutral-400 hover:text-primary-400 transition-colors"
+                >
+                  <Facebook size={20} />
                 </a>
               )}
             </div>

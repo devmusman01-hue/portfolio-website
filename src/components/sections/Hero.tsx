@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Download, Linkedin, Github, Instagram, ArrowDown } from 'lucide-react';
+import { Download, Linkedin, Github, Instagram, Facebook, ArrowDown } from 'lucide-react';
 import { useProfile } from '../../hooks/usePortfolioData';
 
 function Hero() {
@@ -95,6 +95,12 @@ function Hero() {
                 <a href={profile.instagram_url} target="_blank" rel="noopener noreferrer"
                   className="p-2.5 rounded-full bg-white shadow-sm border border-neutral-200 text-neutral-600 hover:text-primary-600 hover:border-primary-300 transition-all">
                   <Instagram size={18} />
+                </a>
+              )}
+              {profile?.facebook_url && (
+                <a href={profile.facebook_url} target="_blank" rel="noopener noreferrer"
+                  className="p-2.5 rounded-full bg-white shadow-sm border border-neutral-200 text-neutral-600 hover:text-primary-600 hover:border-primary-300 transition-all">
+                  <Facebook size={18} />
                 </a>
               )}
             </motion.div>
