@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion';
-import { Code, Monitor, Server } from 'lucide-react';
+import { Code, Monitor, Server, type LucideIcon } from 'lucide-react';
 import { useExpertiseCards } from '../../hooks/usePortfolioData';
+import SectionHeading from '../SectionHeading';
 
-const iconMap: Record<string, React.ComponentType<{ size?: number }>> = {
+const iconMap: Record<string, LucideIcon> = {
   code: Code,
   monitor: Monitor,
   server: Server,
@@ -39,23 +40,16 @@ function About() {
   }));
 
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className="py-24 bg-white">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <h2 className="section-title">What I Do</h2>
-          <p className="section-subtitle mx-auto">
-            Combining technical expertise with a passion for problem-solving to deliver comprehensive IT solutions.
-          </p>
-        </motion.div>
+        <SectionHeading
+          eyebrow="What I Do"
+          title="Where technical depth meets a builder's mindset"
+          subtitle="Combining technical expertise with a passion for problem-solving to deliver comprehensive IT solutions."
+        />
 
         {!loading && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {expertiseCards.map((card, index) => {
               const Icon = iconMap[card.icon] || Code;
               return (
@@ -65,10 +59,10 @@ function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="card p-8 text-center group hover:border-primary-200"
+                  className="card p-8 group hover:-translate-y-1.5 hover:border-primary-200"
                 >
-                  <div className="w-16 h-16 mx-auto mb-6 rounded-xl bg-primary-50 flex items-center justify-center group-hover:bg-primary-100 transition-colors">
-                    <Icon size={28} className="text-primary-600" />
+                  <div className="w-14 h-14 mb-6 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+                    <Icon size={26} className="text-white" />
                   </div>
                   <h3 className="text-xl font-semibold text-neutral-900 mb-3">
                     {card.title}

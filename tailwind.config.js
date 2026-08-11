@@ -30,16 +30,50 @@ export default {
           900: '#171717',
           950: '#0a0a0a',
         },
+        ink: {
+          800: '#111a2e',
+          900: '#0b1220',
+          950: '#070c17',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Sora', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       maxWidth: {
-        'container': '1100px',
+        container: '1180px',
       },
       spacing: {
-        '18': '4.5rem',
-        '88': '22rem',
+        18: '4.5rem',
+        88: '22rem',
+      },
+      boxShadow: {
+        soft: '0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 8px 24px -8px rgba(15, 23, 42, 0.08)',
+        'soft-lg': '0 16px 50px -12px rgba(15, 23, 42, 0.18)',
+        glow: '0 10px 30px -8px rgba(13, 148, 136, 0.45)',
+        'glow-lg': '0 20px 60px -12px rgba(13, 148, 136, 0.35)',
+      },
+      backgroundImage: {
+        'grid-pattern':
+          'linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px)',
+      },
+      backgroundSize: {
+        grid: '44px 44px',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-16px)' },
+        },
+        'pulse-soft': {
+          '0%, 100%': { opacity: 1 },
+          '50%': { opacity: 0.5 },
+        },
+      },
+      animation: {
+        float: 'float 7s ease-in-out infinite',
+        'float-delayed': 'float 8s ease-in-out infinite 1.5s',
+        'pulse-soft': 'pulse-soft 2.5s ease-in-out infinite',
       },
     },
   },

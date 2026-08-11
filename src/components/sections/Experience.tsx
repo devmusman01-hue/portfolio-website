@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion';
 import { Briefcase, MapPin, ChevronRight } from 'lucide-react';
 import { useExperience } from '../../hooks/usePortfolioData';
+import SectionHeading from '../SectionHeading';
 
 function Experience() {
   const { experience, loading } = useExperience();
 
   if (loading) {
     return (
-      <section id="experience" className="py-20 bg-neutral-50">
+      <section id="experience" className="py-24 bg-neutral-50">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">Loading experience...</div>
         </div>
@@ -16,25 +17,18 @@ function Experience() {
   }
 
   return (
-    <section id="experience" className="py-20 bg-neutral-50">
+    <section id="experience" className="py-24 bg-neutral-50">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
-          <h2 className="section-title">Work Experience</h2>
-          <p className="section-subtitle mx-auto">
-            Building professional expertise through hands-on industry experience.
-          </p>
-        </motion.div>
+        <SectionHeading
+          eyebrow="Career Path"
+          title="Work Experience"
+          subtitle="Building professional expertise through hands-on industry experience."
+        />
 
         <div className="relative">
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-neutral-200 -translate-x-1/2 hidden sm:block" />
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary-300 via-neutral-200 to-transparent -translate-x-1/2 hidden sm:block" />
 
-          <div className="space-y-12">
+          <div className="space-y-14">
             {experience.map((exp, index) => (
               <motion.div
                 key={exp.id}
@@ -46,7 +40,9 @@ function Experience() {
                   index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
                 }`}
               >
-                <div className="absolute left-8 md:left-1/2 top-0 w-4 h-4 rounded-full bg-primary-600 ring-4 ring-primary-100 -translate-x-1/2 hidden sm:block" />
+                <div className="absolute left-8 md:left-1/2 top-0 w-9 h-9 rounded-full bg-white border-2 border-primary-500 flex items-center justify-center -translate-x-1/2 shadow-soft hidden sm:flex z-10">
+                  <Briefcase size={15} className="text-primary-600" />
+                </div>
 
                 <div
                   className={`flex-1 ${
@@ -54,10 +50,9 @@ function Experience() {
                   }`}
                 >
                   <div className="ml-12 sm:ml-0">
-                    <div className="flex items-center gap-2 mb-1 sm:justify-start md:justify-end">
-                      <Briefcase size={16} className="text-primary-600" />
-                      <span className="text-sm font-medium text-primary-600">
-                        {exp.start_date} - {exp.end_date || 'Present'}
+                    <div className="flex items-center gap-2 mb-2 sm:justify-start md:justify-end">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary-50 text-xs font-semibold text-primary-700 border border-primary-100">
+                        {exp.start_date} — {exp.end_date || 'Present'}
                       </span>
                     </div>
                     <h3 className="text-xl font-semibold text-neutral-900 mb-1">
@@ -78,15 +73,15 @@ function Experience() {
 
                 <div className="flex-1 ml-12 sm:ml-auto md:ml-0">
                   <div
-                    className={`card p-6 ${
+                    className={`card p-6 hover:-translate-y-1 ${
                       index % 2 === 0 ? 'md:ml-12' : 'md:mr-12'
                     }`}
                   >
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {exp.bullet_points.map((point, i) => (
                         <li
                           key={i}
-                          className="flex items-start gap-2 text-neutral-600 text-sm"
+                          className="flex items-start gap-2 text-neutral-600 text-sm leading-relaxed"
                         >
                           <ChevronRight
                             size={16}
