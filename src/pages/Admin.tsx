@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import AdminSidebar from '../components/admin/AdminSidebar';
@@ -14,23 +14,13 @@ import AdminMessages from '../components/admin/AdminMessages';
 type Tab = 'dashboard' | 'profile' | 'projects' | 'skills' | 'experience' | 'education' | 'certifications' | 'messages';
 
 function Admin() {
-  const { user, loading, signOut } = useAuth();
+  const { signOut } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
 
-  useEffect(() => {
-    if (!loading && !user) {
-      navigate('/login');
-    }
-  }, [user, loading, navigate]);
-
-  if (loading || !user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-neutral-100">
-        <div className="text-neutral-600">Loading...</div>
-      </div>
-    );
-  }
+  // Auth is already enforced by <ProtectedRoute> in App.tsx before this
+  // component ever renders, so no separate loading/redirect guard is
+  // needed here.
 
   const handleSignOut = async () => {
     await signOut();
