@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Download, Linkedin, Github, Instagram, Facebook, ArrowDown, MapPin, Sparkles } from 'lucide-react';
 import { useProfile } from '../../hooks/usePortfolioData';
+import { FIVERR_URL } from '../../lib/links';
+import FiverrIcon from '../FiverrIcon';
 
 // Drop your scroll-scrub video here: public/videos/hero-scrub.mp4
 // (see public/videos/README.md for shooting/export specs)
@@ -131,7 +133,11 @@ function Hero() {
                 transition={{ duration: 0.5, delay: 0.4 }}
                 className="flex flex-wrap justify-center lg:justify-start gap-4 mb-9"
               >
-                <button onClick={scrollToContact} className="btn-primary">
+                <a href={FIVERR_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  <FiverrIcon size={20} className="mr-1.5" />
+                  Hire Me on Fiverr
+                </a>
+                <button onClick={scrollToContact} className="btn-ghost-dark">
                   Contact Me
                 </button>
                 {profile?.cv_url && (

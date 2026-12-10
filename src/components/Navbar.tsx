@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useProfile } from '../hooks/usePortfolioData';
+import { FIVERR_URL } from '../lib/links';
 
 const navLinks = [
   { name: 'Home', href: '#hero' },
@@ -94,9 +95,9 @@ function Navbar() {
           </div>
 
           <div className="hidden md:block">
-            <button onClick={() => scrollToSection('#contact')} className="btn-primary !px-5 !py-2.5 text-sm">
-              Let&apos;s Talk
-            </button>
+            <a href={FIVERR_URL} target="_blank" rel="noopener noreferrer" className="btn-primary !px-5 !py-2.5 text-sm">
+              Hire Me
+            </a>
           </div>
 
           <button
@@ -129,12 +130,15 @@ function Navbar() {
                   {link.name}
                 </button>
               ))}
-              <button
-                onClick={() => scrollToSection('#contact')}
+              <a
+                href={FIVERR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsOpen(false)}
                 className="btn-primary w-full mt-2"
               >
-                Let&apos;s Talk
-              </button>
+                Hire Me on Fiverr
+              </a>
             </div>
           </motion.div>
         )}

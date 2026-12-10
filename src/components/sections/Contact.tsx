@@ -6,6 +6,8 @@ import { supabase } from '../../lib/supabase';
 import { useProfile } from '../../hooks/usePortfolioData';
 import { EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY, EMAILJS_DESTINATION_EMAIL, isEmailJsConfigured } from '../../lib/emailjs';
 import SectionHeading from '../SectionHeading';
+import FiverrIcon from '../FiverrIcon';
+import { FIVERR_URL } from '../../lib/links';
 
 function Contact() {
   const { profile } = useProfile();
@@ -83,6 +85,7 @@ function Contact() {
     { url: profile?.github_url, icon: Github, label: 'GitHub' },
     { url: profile?.instagram_url, icon: Instagram, label: 'Instagram' },
     { url: profile?.facebook_url, icon: Facebook, label: 'Facebook' },
+    { url: FIVERR_URL, icon: FiverrIcon, label: 'Fiverr' },
   ].filter((s) => s.url);
 
   return (
@@ -175,6 +178,15 @@ function Contact() {
                 <p className="text-sm text-neutral-300 leading-relaxed">
                   Currently available for freelance projects and opportunities in web development and IT support.
                 </p>
+                <a
+                  href={FIVERR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary w-full mt-4"
+                >
+                  <FiverrIcon size={20} className="mr-1.5" />
+                  Hire Me on Fiverr
+                </a>
               </div>
             </div>
           </div>

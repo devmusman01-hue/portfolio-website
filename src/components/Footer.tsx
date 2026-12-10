@@ -1,4 +1,6 @@
 import { Github, Linkedin, Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react';
+import FiverrIcon from './FiverrIcon';
+import { FIVERR_URL } from '../lib/links';
 import { useProfile } from '../hooks/usePortfolioData';
 
 function getInitials(name?: string | null) {
@@ -113,6 +115,15 @@ function Footer() {
                   <Facebook size={16} />
                 </a>
               )}
+              <a
+                href={FIVERR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hire me on Fiverr"
+                className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-neutral-400 hover:text-primary-300 hover:border-primary-400/40 transition-all"
+              >
+                <FiverrIcon size={18} />
+              </a>
             </div>
           </div>
         </div>
