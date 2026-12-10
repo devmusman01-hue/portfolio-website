@@ -50,7 +50,7 @@ function Experience() {
                   }`}
                 >
                   <div className="ml-12 sm:ml-0">
-                    <div className="flex items-center gap-2 mb-2 sm:justify-start md:justify-end">
+                    <div className={`flex items-center gap-2 mb-2 justify-start ${index % 2 === 0 ? 'md:justify-end' : ''}`}>
                       <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary-50 text-xs font-semibold text-primary-700 border border-primary-100">
                         {exp.start_date} — {exp.end_date || 'Present'}
                       </span>
@@ -58,7 +58,7 @@ function Experience() {
                     <h3 className="text-xl font-semibold text-neutral-900 mb-1">
                       {exp.role}
                     </h3>
-                    <div className="flex items-center gap-1 text-neutral-600 mb-4 sm:justify-start md:justify-end">
+                    <div className={`flex flex-wrap items-center gap-1 text-neutral-600 mb-4 justify-start ${index % 2 === 0 ? 'md:justify-end' : ''}`}>
                       <span className="font-medium">{exp.company}</span>
                       {exp.location && (
                         <>
