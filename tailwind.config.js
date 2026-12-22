@@ -41,7 +41,7 @@ export default {
         display: ['Sora', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
       },
       maxWidth: {
-        container: '1180px',
+        container: '1360px',
       },
       spacing: {
         18: '4.5rem',
@@ -69,11 +69,16 @@ export default {
           '0%, 100%': { opacity: 1 },
           '50%': { opacity: 0.5 },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       },
       animation: {
         float: 'float 7s ease-in-out infinite',
         'float-delayed': 'float 8s ease-in-out infinite 1.5s',
         'pulse-soft': 'pulse-soft 2.5s ease-in-out infinite',
+        marquee: 'marquee 35s linear infinite',
       },
     },
   },

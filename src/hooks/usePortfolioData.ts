@@ -2,6 +2,29 @@ import { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import type { Profile, Project, Skill, Experience, Education, Certification, ExpertiseCard, ContactMessage } from '../lib/supabase';
 
+// Navbar, Hero, Contact and Footer all need the profile: fetch it once and
+// share the result instead of sending four identical requests.
+let profileRequest: Promise<Profile | null> | null = null;
+function loadProfile() {
+  if (!profileRequest) {
+    profileRequest = Promise.resolve(
+      supabase.from('profile').select('*').maybeSingle()
+    ).then(({ data, error }) => {
+      if (error) {
+        profileRequest = null;
+        throw error;
+      }
+      return data as Profile | null;
+    });
+  }
+  return profileRequest;
+}
+
+// Call after the profile is edited so the next page view fetches it fresh.
+export function clearProfileCache() {
+  profileRequest = null;
+}
+
 export function useProfile() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -10,12 +33,7 @@ export function useProfile() {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const { data, error } = await supabase
-          .from('profile')
-          .select('*')
-          .maybeSingle();
-
-        if (error) throw error;
+        const data = await loadProfile();
         setProfile(data);
       } catch (err) {
         setError(err instanceof Error ? err : new Error('Failed to fetch profile'));

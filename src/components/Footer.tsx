@@ -28,17 +28,17 @@ function Footer() {
               <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 text-white flex items-center justify-center font-display font-bold text-sm shadow-glow">
                 {getInitials(profile?.full_name)}
               </span>
-              <h3 className="text-lg font-semibold">{profile?.full_name || 'Muhammad Usman'}</h3>
+              <h3 className="text-lg font-semibold text-white">{profile?.full_name || 'Muhammad Usman'}</h3>
             </div>
             <p className="text-neutral-400 text-sm leading-relaxed">
-              Web Developer &amp; IT Support Specialist building modern web applications and providing comprehensive IT solutions.
+              Full-stack web developer building SaaS MVPs, web apps, portals and AI-powered products with React, Next.js and Supabase.
             </p>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider mb-4">Quick Links</h4>
             <div className="space-y-2.5">
-              {['About', 'Projects', 'Skills', 'Experience', 'Contact'].map((link) => (
+              {['Services', 'Projects', 'Stack', 'Experience', 'Contact'].map((link) => (
                 <button
                   key={link}
                   onClick={() => {

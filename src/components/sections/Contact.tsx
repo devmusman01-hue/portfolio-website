@@ -89,12 +89,12 @@ function Contact() {
   ].filter((s) => s.url);
 
   return (
-    <section id="contact" className="py-24 bg-white">
+    <section id="contact" className="py-16 sm:py-24 bg-white">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Get In Touch"
           title="Let's work together"
-          subtitle="Have a project in mind or need technical assistance? I'd love to hear from you."
+          subtitle="Have a product idea or a web project in mind? Tell me about it and I'll help you build it."
         />
 
         <motion.div
@@ -124,7 +124,7 @@ function Contact() {
                     <h4 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-1">Email</h4>
                     <a
                       href={`mailto:${profile?.email || 'usmananees040@gmail.com'}`}
-                      className="text-neutral-200 hover:text-primary-300 transition-colors break-all"
+                      className="text-sm sm:text-base text-neutral-200 hover:text-primary-300 transition-colors break-all"
                     >
                       {profile?.email || 'usmananees040@gmail.com'}
                     </a>
@@ -176,7 +176,7 @@ function Contact() {
 
               <div className="mt-9 p-4 bg-white/5 border border-white/10 rounded-xl">
                 <p className="text-sm text-neutral-300 leading-relaxed">
-                  Currently available for freelance projects and opportunities in web development and IT support.
+                  Currently available for freelance projects: SaaS MVPs, web apps, portals and AI integrations.
                 </p>
                 <a
                   href={FIVERR_URL}

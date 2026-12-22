@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Upload, Loader2, Save } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
-import { useProfile } from '../../hooks/usePortfolioData';
+import { useProfile, clearProfileCache } from '../../hooks/usePortfolioData';
 
 function AdminProfile() {
   const { profile, loading } = useProfile();
@@ -100,6 +100,7 @@ function AdminProfile() {
         if (error) throw error;
       }
 
+      clearProfileCache();
       alert('Profile saved successfully!');
     } catch (err) {
       console.error('Save error:', err);
