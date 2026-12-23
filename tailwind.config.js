@@ -61,6 +61,11 @@ export default {
         grid: '44px 44px',
       },
       keyframes: {
+        // slowly scrolls a project screenshot top to bottom and back
+        'site-pan': {
+          '0%, 12%': { objectPosition: '50% 0%' },
+          '88%, 100%': { objectPosition: '50% 100%' },
+        },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-16px)' },
@@ -79,6 +84,7 @@ export default {
         'float-delayed': 'float 8s ease-in-out infinite 1.5s',
         'pulse-soft': 'pulse-soft 2.5s ease-in-out infinite',
         marquee: 'marquee 35s linear infinite',
+        'site-pan': 'site-pan 9s ease-in-out infinite alternate',
       },
     },
   },

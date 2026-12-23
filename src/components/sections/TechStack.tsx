@@ -1,79 +1,80 @@
 import { motion } from 'framer-motion';
 import { Layout, Database, Brain, Wrench, type LucideIcon } from 'lucide-react';
-import SectionHeading from '../SectionHeading';
+import TechGlobe from '../TechGlobe';
 
-const marquee = [
-  'React', 'Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'PostgreSQL',
-  'Node.js', 'Groq AI', 'Cloudinary', 'Framer Motion', 'MongoDB', 'Firebase',
-];
-
-type Group = { title: string; icon: LucideIcon; items: string[] };
+type Group = { title: string; icon: LucideIcon; use: string; items: string };
 
 const groups: Group[] = [
-  { title: 'Front End', icon: Layout, items: ['React.js', 'Next.js', 'TypeScript', 'JavaScript (ES6+)', 'Tailwind CSS', 'Framer Motion'] },
-  { title: 'Back End & Database', icon: Database, items: ['Supabase', 'PostgreSQL', 'Node.js', 'Express.js', 'MongoDB', 'Firebase'] },
-  { title: 'AI & Integrations', icon: Brain, items: ['Groq AI', 'LLM APIs', 'AI chat assistants', 'Cloudinary', 'REST APIs'] },
-  { title: 'Workflow', icon: Wrench, items: ['Git & GitHub', 'Netlify', 'React Native (Expo)', 'Responsive design'] },
+  { title: 'Front end', icon: Layout, use: 'Fast, good-looking screens', items: 'React, Next.js, TypeScript, Tailwind CSS, Framer Motion' },
+  { title: 'Back end & data', icon: Database, use: 'Logins, data and payments', items: 'Supabase, PostgreSQL, Node.js, Express, MongoDB, Firebase' },
+  { title: 'AI & media', icon: Brain, use: 'Smart features and uploads', items: 'Groq AI, LLM APIs, AI chat assistants, Cloudinary' },
+  { title: 'Shipping', icon: Wrench, use: 'Launch and keep it running', items: 'Git, GitHub, Netlify, Vercel, React Native (Expo)' },
 ];
 
 function TechStack() {
   return (
     <section id="stack" className="relative py-16 sm:py-24 bg-ink-950 overflow-hidden">
       <div className="absolute inset-0 bg-grid-pattern bg-grid bg-grid-fade opacity-30" />
-      <div className="hidden md:block absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-primary-500/10 rounded-full blur-[120px]" />
 
       <div className="relative max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          light
-          eyebrow="Tech Stack"
-          title="Tools I build with every day"
-          subtitle="A modern, proven stack for shipping fast, secure and scalable web products."
-        />
-      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-y-2 lg:gap-y-0 lg:gap-x-16 items-center">
+          {/* On phones the globe sits right under the intro, like the desktop's side-by-side view */}
+          <motion.div
+            className="lg:col-start-1 lg:row-start-1 lg:self-end"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-10 bg-primary-400" />
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-primary-300">Tech Stack</span>
+            </div>
+            <h2 className="text-[1.75rem] leading-tight sm:text-5xl font-bold text-white mb-4">
+              The tools behind every build
+            </h2>
+            <p className="text-[15px] sm:text-lg text-neutral-400 leading-relaxed mb-2 lg:mb-8 max-w-xl">
+              Everything I build with, all in one place. Drag the globe to spin it, hover a logo to see its name and tap one to flip it.
+            </p>
+          </motion.div>
 
-      {/* Scrolling tech marquee */}
-      <div className="relative mb-10 sm:mb-16 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
-          {[...marquee, ...marquee].map((tech, i) => (
-            <span
-              key={`${tech}-${i}`}
-              className="mr-3 sm:mr-4 px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base rounded-2xl bg-white/5 border border-white/10 text-neutral-200 font-display font-semibold whitespace-nowrap"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="relative max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {groups.map((group, index) => {
-            const Icon = group.icon;
-            return (
-              <motion.div
-                key={group.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="rounded-2xl bg-white/[0.04] border border-white/10 p-5 sm:p-6 hover:border-primary-400/40 hover:bg-white/[0.07] transition-colors"
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <span className="w-10 h-10 rounded-xl bg-primary-500/15 flex items-center justify-center">
-                    <Icon size={19} className="text-primary-300" />
-                  </span>
-                  <h3 className="text-base font-semibold text-white">{group.title}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span key={item} className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white/5 text-neutral-300 border border-white/10">
-                      {item}
+          <motion.div
+            className="order-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:self-start mt-4 lg:mt-0"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="divide-y divide-white/10 border-y border-white/10">
+              {groups.map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div key={group.title} className="flex items-start gap-4 py-4">
+                    <span className="w-10 h-10 rounded-xl bg-primary-500/15 flex items-center justify-center flex-shrink-0">
+                      <Icon size={18} className="text-primary-300" />
                     </span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+                    <div className="min-w-0">
+                      <p className="text-white font-semibold">
+                        {group.title}
+                        <span className="text-neutral-500 font-normal"> · {group.use}</span>
+                      </p>
+                      <p className="text-sm text-neutral-400 mt-0.5">{group.items}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          <motion.div
+            className="order-2 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-2"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.8 }}
+          >
+            <TechGlobe />
+          </motion.div>
         </div>
       </div>
     </section>

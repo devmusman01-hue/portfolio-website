@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { ExternalLink, Github, BookOpen, ArrowUpRight } from 'lucide-react';
 import { useProjects } from '../../hooks/usePortfolioData';
@@ -17,6 +17,18 @@ const accents = [
   'from-amber-400 via-orange-500 to-rose-500',
   'from-pink-500 via-rose-500 to-primary-500',
 ];
+
+// Phones get their own card motion; laptops keep the scroll-stacking cards.
+function useIsPhone() {
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 639px)');
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return phone;
+}
 
 function Projects() {
   const { projects, loading } = useProjects();
@@ -119,18 +131,25 @@ function ProjectCard({
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
   const study = getCaseStudy(project.title);
   const accent = accents[index % accents.length];
+  const phone = useIsPhone();
 
   return (
-    <div className="py-3 lg:py-0 lg:sticky lg:top-24 lg:h-[78vh] lg:min-h-[540px] flex items-start">
+    <motion.div
+      className="py-3 lg:py-0 lg:sticky lg:top-24 lg:h-[78vh] lg:min-h-[540px] flex items-start"
+      // On phones each card rises into view as you reach it.
+      initial={phone ? { opacity: 0, y: 48 } : false}
+      whileInView={phone ? { opacity: 1, y: 0 } : undefined}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    >
       <motion.div
         style={{ scale, top: `${index * 22}px` }}
         className="relative w-full origin-top rounded-[2rem] bg-ink-950 text-white overflow-hidden shadow-soft-lg border border-white/10"
       >
         <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-25" />
-        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 px-6 py-7 sm:p-10 lg:p-12 items-center">
-          <div className="order-2 lg:order-1">
+        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-5 sm:gap-8 lg:gap-12 px-4 pt-4 pb-7 sm:p-10 lg:p-12 items-center">
+          <div className="order-2 lg:order-1 px-2 sm:px-0">
             <div className="flex items-center gap-3 mb-4 sm:mb-5">
-              <span className={`sm:hidden w-8 h-1.5 rounded-full bg-gradient-to-r ${accent}`} />
               <span className="font-display text-sm font-bold text-neutral-500">
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
@@ -189,17 +208,21 @@ function ProjectCard({
           </div>
 
           {/* Preview */}
-          <button
+          <motion.button
             onClick={onCaseStudy}
-            className={`order-1 lg:order-2 group relative hidden sm:block w-full aspect-[16/10] rounded-3xl bg-gradient-to-br ${accent} p-3 sm:p-5 overflow-hidden text-left`}
+            className={`order-1 lg:order-2 group relative block w-full aspect-[16/11] sm:aspect-[16/10] rounded-[1.4rem] sm:rounded-3xl bg-gradient-to-br ${accent} p-2.5 sm:p-5 overflow-hidden text-left`}
             aria-label={`Open ${project.title} case study`}
+            initial={phone ? { scale: 0.9, rotate: -2 } : false}
+            whileInView={phone ? { scale: 1, rotate: 0 } : undefined}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
           >
             <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-30" />
             <div className="relative h-full rounded-2xl bg-ink-900 ring-1 ring-white/20 shadow-soft-lg overflow-hidden flex flex-col">
-              <div className="flex items-center gap-1.5 px-4 py-2.5 bg-ink-800 border-b border-white/10">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+              <div className="flex items-center gap-1.5 px-3 py-2 sm:px-4 sm:py-2.5 bg-ink-800 border-b border-white/10">
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-400" />
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-400" />
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400" />
                 <span className="ml-3 text-[11px] text-neutral-400 truncate">
                   {project.live_url?.replace(/^https?:\/\//, '').replace(/\/$/, '') || project.title}
                 </span>
@@ -209,22 +232,23 @@ function ProjectCard({
                   <img
                     src={project.thumbnail_url}
                     alt={project.title}
-                    className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover object-top animate-site-pan sm:animate-none group-hover:scale-105 transition-transform duration-700"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="px-6 text-center font-display text-4xl sm:text-5xl font-bold text-white/90">{project.title}</span>
+                    <span className="px-6 text-center font-display text-3xl sm:text-5xl font-bold text-white/90">{project.title}</span>
                   </div>
                 )}
               </div>
             </div>
-            <span className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 w-12 h-12 rounded-full bg-white text-ink-950 flex items-center justify-center shadow-soft-lg scale-90 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all">
-              <ArrowUpRight size={20} />
+            <span className="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-ink-950 flex items-center justify-center shadow-soft-lg sm:scale-90 sm:opacity-0 group-hover:opacity-100 group-hover:scale-100 transition-all">
+              <ArrowUpRight size={18} />
             </span>
-          </button>
+          </motion.button>
         </div>
       </motion.div>
-    </div>
+    </motion.div>
   );
 }
 

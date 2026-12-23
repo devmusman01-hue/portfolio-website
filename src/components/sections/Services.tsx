@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import SectionHeading from '../SectionHeading';
+import ProcessJourney from '../ProcessJourney';
 
 type Service = {
   tag: string;
@@ -121,7 +122,7 @@ function Services() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="services" className="relative bg-white overflow-hidden">
+    <section id="services" className="relative bg-white overflow-clip">
       <div className="hidden md:block absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-primary-100/50 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24">
@@ -147,47 +148,7 @@ function Services() {
 
       {/* How we work together */}
       <div className="relative max-w-container mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 sm:pb-24">
-        <motion.h3
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-left sm:text-center text-xl sm:text-3xl font-bold text-neutral-900 mb-8 sm:mb-12"
-        >
-          How we&apos;ll work together
-        </motion.h3>
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          <motion.div
-            className="hidden lg:block absolute top-8 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-primary-200 via-primary-500 to-primary-200 origin-left"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 1.4, ease: 'easeInOut' }}
-          />
-          {steps.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.5 }}
-                transition={{ duration: 0.5, delay: 0.2 + i * 0.2 }}
-                className="relative flex sm:block items-start gap-4 text-left sm:text-center"
-              >
-                <div className="relative z-10 flex-shrink-0 sm:mx-auto sm:mb-5 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white border border-primary-200 shadow-soft flex items-center justify-center">
-                  <Icon size={22} className="text-primary-600" />
-                  <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-primary-600 text-white text-xs font-bold flex items-center justify-center">
-                    {i + 1}
-                  </span>
-                </div>
-                <div>
-                  <h4 className="text-base sm:text-lg font-semibold text-neutral-900 mb-1 sm:mb-1.5">{step.title}</h4>
-                  <p className="text-sm text-neutral-600 sm:max-w-[16rem] sm:mx-auto">{step.text}</p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+        <ProcessJourney title="How we'll work together" steps={steps} />
       </div>
     </section>
   );
@@ -212,7 +173,7 @@ function ServicePanel({
       onClick={onActivate}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ layout: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }, opacity: { duration: 0.5, delay: index * 0.08 }, y: { duration: 0.5, delay: index * 0.08 } }}
       className={`relative cursor-pointer rounded-[1.75rem] overflow-hidden ${
         isActive ? 'lg:flex-[5] bg-ink-950' : 'lg:flex-[1] bg-ink-900 hover:bg-ink-800'

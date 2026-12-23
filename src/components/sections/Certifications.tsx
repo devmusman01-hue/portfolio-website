@@ -33,7 +33,7 @@ function Certifications() {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6 }}
               className="relative rounded-3xl bg-ink-950 text-white p-6 sm:p-8 overflow-hidden"
             >
@@ -64,7 +64,7 @@ function Certifications() {
                 key={cert.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -6 }}
                 className="group relative rounded-3xl bg-white border border-neutral-200 p-5 sm:p-7 overflow-hidden shadow-soft hover:border-primary-300 hover:shadow-soft-lg transition-[border-color,box-shadow]"

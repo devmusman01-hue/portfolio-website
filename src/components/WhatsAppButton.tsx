@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const WHATSAPP_NUMBER = '923306007684';
+import { WHATSAPP_NUMBER } from '../lib/links';
 const DEFAULT_MESSAGE = "Hi Muhammad, I found your portfolio and I'd like to get in touch.";
 
-function WhatsAppIcon({ size = 28 }: { size?: number }) {
+export function WhatsAppIcon({ size = 28 }: { size?: number }) {
   return (
     <svg
       width={size}

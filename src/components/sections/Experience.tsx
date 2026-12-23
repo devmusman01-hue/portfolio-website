@@ -1,12 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Briefcase, MapPin, CalendarDays, CheckCircle2 } from 'lucide-react';
 import { useExperience } from '../../hooks/usePortfolioData';
 import SectionHeading from '../SectionHeading';
 
+const ROTATE_MS = 6000; // time each role stays selected
+
 function Experience() {
   const { experience, loading } = useExperience();
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [sectionEl, setSectionEl] = useState<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    if (!sectionEl) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.25 });
+    io.observe(sectionEl);
+    return () => io.disconnect();
+  }, [sectionEl]);
+  const count = experience.length;
+  const running = inView && !paused && count > 1;
+
+  // Move to the next role on its own every few seconds while the section is
+  // on screen. Hovering the list pauses it; clicking a role restarts the timer.
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setTimeout(() => setActive((a) => (a + 1) % count), ROTATE_MS);
+    return () => window.clearTimeout(id);
+  }, [running, active, count]);
 
   if (loading) {
     return (
@@ -20,7 +41,7 @@ function Experience() {
   const current = experience[Math.min(active, experience.length - 1)];
 
   return (
-    <section id="experience" className="relative py-16 sm:py-24 bg-neutral-50 overflow-hidden">
+    <section ref={setSectionEl} id="experience" className="relative py-16 sm:py-24 bg-neutral-50 overflow-hidden">
       <div className="hidden md:block absolute top-1/3 -right-40 w-[520px] h-[520px] bg-primary-100/60 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,7 +53,11 @@ function Experience() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 lg:gap-10">
           {/* Role list */}
-          <div className="flex flex-col gap-3">
+          <div
+            className="flex flex-col gap-3"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+          >
             {experience.map((exp, i) => {
               const isActive = i === active;
               return (
@@ -66,6 +91,18 @@ function Experience() {
                       {exp.company}
                     </span>
                   </span>
+                  {/* timer bar: fills up until the next role is shown */}
+                  {isActive && count > 1 && (
+                    <span className="absolute left-5 right-5 bottom-2 h-0.5 rounded-full bg-white/10 overflow-hidden">
+                      <motion.span
+                        key={`${active}-${running}`}
+                        className="block h-full bg-primary-400 origin-left"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: running ? 1 : 0 }}
+                        transition={{ duration: running ? ROTATE_MS / 1000 : 0.2, ease: 'linear' }}
+                      />
+                    </span>
+                  )}
                 </button>
               );
             })}

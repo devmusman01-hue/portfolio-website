@@ -1,7 +1,12 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
-import WhatsAppButton from './WhatsAppButton';
+import { lazy, Suspense } from 'react';
+import Preloader from './Preloader';
+
+// Extras that aren't needed for the first paint load after it.
+const ChatBot = lazy(() => import('./ChatBot'));
+const CursorGlow = lazy(() => import('./CursorGlow'));
 
 function Layout() {
   return (
@@ -11,7 +16,11 @@ function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <WhatsAppButton />
+      <Suspense fallback={null}>
+        <CursorGlow />
+        <ChatBot />
+      </Suspense>
+      <Preloader />
     </div>
   );
 }
