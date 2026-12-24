@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { portraitBus, type PortraitTarget } from '../lib/portraitBus';
 
-const MIN_MS = 1300; // keep the intro on screen at least this long
-const MAX_MS = 3500; // never block the page longer than this
-const MORPH_MS = 1100; // how long the dots take to fly into the hero photo
+const MIN_MS = 800; // how long the robot shows before the page is revealed
+const MORPH_MS = 1300; // how long the dots take to fly into the hero photo
 
 const MESSAGES = ['Booting the portfolio', 'Compiling pixels', 'Loading projects', 'Waking up the robot'];
 
@@ -89,6 +88,7 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 
 function Preloader() {
   const [show, setShow] = useState(() => {
     try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
       return !sessionStorage.getItem('intro-seen');
     } catch {
       return true;
@@ -102,24 +102,20 @@ function Preloader() {
 
   portraitBus.introActive = show;
 
-  // Progress: time-based, but it waits for the page to finish loading.
+  // Progress: purely time-based and short, so it never holds the page back.
+  // The page is already rendered underneath and keeps loading behind it.
   useEffect(() => {
     if (!show) return;
     window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
     const start = performance.now();
-    let loaded = document.readyState === 'complete';
-    const onLoad = () => (loaded = true);
-    window.addEventListener('load', onLoad);
     let raf = 0;
     const tick = (now: number) => {
-      const t = now - start;
-      const timePart = Math.min(1, t / MIN_MS);
-      const target = loaded || t > MAX_MS ? timePart : Math.min(timePart, 0.9);
-      progressRef.current += (target - progressRef.current) * 0.1;
+      const t = Math.min(1, (now - start) / MIN_MS);
+      progressRef.current = 1 - Math.pow(1 - t, 2);
       setPercent(Math.round(progressRef.current * 100));
-      if (progressRef.current > 0.995) {
-        setPercent(100);
+      if (t >= 1) {
+        document.body.style.overflow = '';
         finishRef.current?.();
         return;
       }
@@ -128,7 +124,6 @@ function Preloader() {
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener('load', onLoad);
       document.body.style.overflow = '';
     };
   }, [show]);
@@ -219,7 +214,7 @@ function Preloader() {
 
     const drawRobotDots = (now: number) => {
       const time = (now - t0) / 1000;
-      shown += (Math.max(progressRef.current, 0.04) - shown) * 0.12;
+      shown += (Math.max(progressRef.current, 0.04) - shown) * 0.35;
       const yaw = Math.sin(time * 0.8) * 0.35;
       // a soft scan line sweeps down the robot while it loads
       const scanY = -size * 0.55 + ((time * 0.32) % 1) * size * 1.1;
@@ -336,10 +331,10 @@ function Preloader() {
         >
           {/* background and labels fade away while the dots fly to the photo */}
           <motion.div
-            className="absolute inset-0 bg-ink-950 text-white pointer-events-auto"
+            className={`absolute inset-0 bg-ink-950 text-white ${handingOff ? 'pointer-events-none' : 'pointer-events-auto'}`}
             initial={false}
             animate={{ opacity: handingOff ? 0 : 1 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.35 }}
           >
             <div className="absolute inset-0 bg-grid-pattern bg-grid opacity-20" />
             <div className="absolute inset-0 flex items-center justify-center">
